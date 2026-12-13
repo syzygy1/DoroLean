@@ -38,6 +38,26 @@ Doro.infinite_rank (a : Doro.V) : ¬Doro.FinitelyGenerated (Doro.mul a) 0
 'Doro.infinite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
 def Doro.IsMoufang.loopCenter : {T : Type} → (T → T → T) → Set T :=
 fun {T} m => Doro.Nucleus m ∩ Doro.Commutant m
+structure Doro.IsMoufang.CenterQuot {T : Type} (m : T → T → T) (e : T) : Type 1
+number of parameters: 3
+fields:
+  Doro.IsMoufang.CenterQuot.U : Type
+  Doro.IsMoufang.CenterQuot.n : self.U → self.U → self.U
+  Doro.IsMoufang.CenterQuot.i : self.U
+  Doro.IsMoufang.CenterQuot.loop : Doro.IsMoufang self.n self.i
+  Doro.IsMoufang.CenterQuot.f : T → self.U
+  Doro.IsMoufang.CenterQuot.surj : Function.Surjective self.f
+  Doro.IsMoufang.CenterQuot.prod : ∀ (x y : T), self.f (m x y) = self.n (self.f x) (self.f y)
+  Doro.IsMoufang.CenterQuot.unit : self.f e = self.i
+  Doro.IsMoufang.CenterQuot.ker : ∀ (x : T), self.f x = self.i ↔ x ∈ Doro.IsMoufang.loopCenter m
+constructor:
+  Doro.IsMoufang.CenterQuot.mk {T : Type} {m : T → T → T} {e : T} (U : Type) (n : U → U → U) (i : U)
+    (loop : Doro.IsMoufang n i) (f : T → U) (surj : Function.Surjective f)
+    (prod : ∀ (x y : T), f (m x y) = n (f x) (f y)) (unit : f e = i)
+    (ker : ∀ (x : T), f x = i ↔ x ∈ Doro.IsMoufang.loopCenter m) : Doro.IsMoufang.CenterQuot m e
+Doro.IsMoufang.center_quotient_exists {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) :
+  Nonempty (Doro.IsMoufang.CenterQuot m e)
+'Doro.IsMoufang.center_quotient_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
 def Doro.IsMoufang.N : {T : Type} → {m : T → T → T} → {e : T} → (h : Doro.IsMoufang m e) → Subgroup ↥h.G :=
 fun {T} {m} {e} h =>
   Subgroup.normalClosure {g | ∃ x, g = h.lg (Doro.IsMoufang.third m x) ∨ g = h.rg (Doro.IsMoufang.third m x)}

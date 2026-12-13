@@ -20,6 +20,9 @@ import DoroComplete
 #print axioms Doro.infinite_rank
 
 #print Doro.IsMoufang.loopCenter
+#print Doro.IsMoufang.CenterQuot
+#check Doro.IsMoufang.center_quotient_exists
+#print axioms Doro.IsMoufang.center_quotient_exists
 #print Doro.IsMoufang.N
 #print Doro.IsMoufang.upper
 #print equations Doro.IsMoufang.upper

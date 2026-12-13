@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Doro.theorem_A",
+    "Doro.doro_false",
+    "Doro.IsMoufang.center_quotient_exists",
+    "Doro.theorem_B_max",
+    "Doro.finite_max_of_fg",
+    "Doro.theorem_B_fg",
+    "Doro.theorem_B_finite",
+    "Doro.nagy_finite",
+    "Doro.nagy_lemma_three",
+    "Doro.nagy_mlt",
+    "Doro.order_three"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

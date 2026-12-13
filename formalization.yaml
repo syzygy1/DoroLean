@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "Doro’s conjecture and Nagy’s finiteness theorem for Moufang loops"
+  description: >-
+    Doro asked whether a Moufang loop with trivial nucleus must have a normal
+    commutant. A countably infinite, locally finite loop of exponent three
+    gives a counterexample. If the largest quotient of exponent
+    dividing three is finite, one finite stage of the upper central series
+    contains the whole commutant. This holds for every finitely generated
+    Moufang loop. The proof includes Nagy’s embedding and finiteness theorem
+    and shows that a finitely generated Moufang loop of exponent dividing
+    three and its multiplication group both have order a power of three.
+  authors: ["Ronald de Man"]
+  responsible_maintainers: ["Ronald de Man"]
+  license: Unlicense
+
+classification:
+  arxiv: [math.GR]
+  msc2020: ["20N05"]
+
+sources:
+  - title: "Doro’s conjecture on the commutant of a Moufang loop"
+    authors: ["Ronald de Man"]
+    type: paper
+    id: "hexagon:2612.01587v1"
+    location: https://hexagonmath.org/2612.01587v1
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      Theorems A and B are the main results of the accompanying preprint.
+      The Lean development also proves the finiteness and group order
+      results needed in its argument.
+  - title: "Burnside problems for Moufang and Bol loops of small exponent"
+    authors: ["Gábor P. Nagy"]
+    type: paper
+    location: https://www.acta.hu/download.phtml?id=2632
+    relationship: adapts
+    note: >-
+      Acta Sci. Math. (Szeged) 67 (2001), 687–696, Lemma 3 on p. 691.
+      The construction uses three explicit copies of the loop and the
+      proof of finiteness proceeds via multiplication groups.
+  - title: "Simple Moufang loops"
+    authors: ["S. Doro"]
+    type: paper
+    id: "doi:10.1017/S0305004100054669"
+    relationship: background
+    note: "Origin of the conjecture."
+  - title: "On the commutative center of Moufang loops"
+    authors: ["Alexander N. Grishkov", "Andrei V. Zavarnitsine"]
+    type: paper
+    id: "arXiv:1711.07001v1"
+    relationship: background
+    note: "The formulation of Doro’s conjecture on pp. 1–2 and earlier examples of nonnormal commutants."
+  - title: "A Survey of Binary Systems"
+    authors: ["R. H. Bruck"]
+    type: book
+    id: "doi:10.1007/978-3-662-43119-1"
+    relationship: background
+    note: "Chapter VIII, associators in commutative Moufang loops."
+  - title: "Toward the classification of Moufang loops of order 64"
+    authors: ["Petr Vojtěchovský"]
+    type: paper
+    id: "arXiv:math/0701712"
+    relationship: background
+    note: "The order result used from Proposition 2.1 is proved here in the exponent-dividing-three case."
+  - title: "Congruence solvability in finite Moufang loops of order coprime to three"
+    authors: ["Aleš Drápal", "Petr Vojtěchovský"]
+    type: paper
+    id: "arXiv:2301.03680v1"
+    relationship: background
+    note: "Theorem 5.2 is cited in the preprint. The Lean proof derives the special case it needs directly."
+
+related_formalizations:
+  - id: "NagyFiniteness.lean (Lean 4.19.0)"
+    relationship: other
+    note: >-
+      The separately distributed single-file version covers Nagy’s Lemma 3
+      and the order results. This repository contains the modular proofs
+      and their applications to Doro’s conjecture.
+
+status:
+  scope: >-
+    All carriers are in Lean’s Type 0. Normality means being a kernel.
+    The nucleus is the left nucleus. Theorem B has a single finite stage
+    for the entire commutant of each loop. No universal bound over all loops
+    is claimed. The general Glauberman–Wright theorem is outside the scope.
+    Proof counts exclude the intentional statement holes in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "ChatGPT"
+      tool_setup: "Mathematical development, manuscript drafting and Lean 4 proofs using Mathlib."
+      prompting_notes: "Ronald de Man prompted the model and lightly edited the manuscript."
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      framework: "Codex"
+      tool_setup: >-
+        Prepared the Palomar statement and solution modules, configuration,
+        metadata and documentation. Checked the existing proofs with Lake,
+        Comparator and independent kernels.
+  notes: >-
+    Ronald de Man is the sole human author and maintainer. GPT-6.3 Astra
+    developed the mathematics and produced the Lean formalization.
+    The Palomar preparation reuses the original Lean proofs unchanged.
+
+fidelity:
+  divergences: >-
+    Theorem B also records normality under the trivial-nucleus hypothesis.
+    The exponent condition (xx)x = 1 includes the trivial loop. In Nagy’s
+    Lemma 3 the embedded operation is (x⁻¹y)x⁻¹. A given generating set
+    of size k yields one of size k+1 in the extension, with no assertion
+    about minimal rank. The multiplication group order is proved directly
+    for exponent dividing three. No additional literature hypotheses remain.
+
+review:
+  status: unchecked
+  notes: >-
+    The Hexagon record reports partial human checking of the preprint.
+    No independent human review of the Lean statements or proofs is claimed.
+    Lean checks the proofs and Comparator compares the selected statements.
+    These checks do not establish mathematical fidelity to the sources.
