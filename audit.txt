@@ -1,0 +1,139 @@
+structure Doro.IsMoufang {T : Type} (m : T → T → T) (e : T) : Prop
+number of parameters: 3
+fields:
+  Doro.IsMoufang.unitL : ∀ (x : T), m e x = x
+  Doro.IsMoufang.unitR : ∀ (x : T), m x e = x
+  Doro.IsMoufang.bijL : ∀ (x : T), Function.Bijective (m x)
+  Doro.IsMoufang.bijR : ∀ (y : T), Function.Bijective fun x => m x y
+  Doro.IsMoufang.mf : ∀ (x y z : T), m (m x y) (m z x) = m (m x (m y z)) x
+constructor:
+  Doro.IsMoufang.mk {T : Type} {m : T → T → T} {e : T} (unitL : ∀ (x : T), m e x = x) (unitR : ∀ (x : T), m x e = x)
+    (bijL : ∀ (x : T), Function.Bijective (m x)) (bijR : ∀ (y : T), Function.Bijective fun x => m x y)
+    (mf : ∀ (x y z : T), m (m x y) (m z x) = m (m x (m y z)) x) : Doro.IsMoufang m e
+def Doro.Commutant : {T : Type} → (T → T → T) → Set T :=
+fun {T} m => {c | ∀ (x : T), m c x = m x c}
+def Doro.Nucleus : {T : Type} → (T → T → T) → Set T :=
+fun {T} m => {u | ∀ (x y : T), m (m u x) y = m u (m x y)}
+def Doro.Normal : {T : Type} → (T → T → T) → T → Set T → Prop :=
+fun {T} m e S =>
+  ∃ R n i f, Doro.IsMoufang n i ∧ f e = i ∧ (∀ (x y : T), f (m x y) = n (f x) (f y)) ∧ ∀ (z : T), z ∈ S ↔ f z = i
+def Doro.DoroConjecture : Prop :=
+∀ (T : Type) (m : T → T → T) (e : T), Doro.IsMoufang m e → Doro.Nucleus m = {e} → Doro.Normal m e (Doro.Commutant m)
+def Doro.LocallyFinite : {T : Type} → (T → T → T) → T → Prop :=
+fun {T} m e => ∀ (s : Finset T), ∃ S, S.Finite ∧ ↑s ⊆ S ∧ Doro.Subloop m e S
+Doro.theorem_A :
+  ∃ T m e,
+    Countable T ∧
+      Infinite T ∧
+        Doro.IsMoufang m e ∧
+          Doro.LocallyFinite m e ∧
+            (∀ (x : T), m (m x x) x = e) ∧ Doro.Nucleus m = {e} ∧ ¬Doro.Normal m e (Doro.Commutant m)
+Doro.doro_false : ¬Doro.DoroConjecture
+Doro.inner_witness (a : Doro.V) (ha : a ≠ 0) :
+  ∃ g ∈ ⋯.G, g 0 = 0 ∧ (a, 1) ∈ Doro.Commutant (Doro.mul a) ∧ g (a, 1) ∉ Doro.Commutant (Doro.mul a)
+Doro.infinite_rank (a : Doro.V) : ¬Doro.FinitelyGenerated (Doro.mul a) 0
+'Doro.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.doro_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.inner_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.infinite_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Doro.IsMoufang.loopCenter : {T : Type} → (T → T → T) → Set T :=
+fun {T} m => Doro.Nucleus m ∩ Doro.Commutant m
+def Doro.IsMoufang.N : {T : Type} → {m : T → T → T} → {e : T} → (h : Doro.IsMoufang m e) → Subgroup ↥h.G :=
+fun {T} {m} {e} h =>
+  Subgroup.normalClosure {g | ∃ x, g = h.lg (Doro.IsMoufang.third m x) ∨ g = h.rg (Doro.IsMoufang.third m x)}
+def Doro.IsMoufang.upper : ℕ → {T : Type} → {m : T → T → T} → {e : T} → Doro.IsMoufang m e → Set T :=
+fun x x_1 x_2 x_3 x_4 =>
+  Nat.brecOn (motive := fun x => (x : Type) → (x_5 : x → x → x) → (x_6 : x) → Doro.IsMoufang x_5 x_6 → Set x) x
+    Doro.IsMoufang.upper._f x_1 x_2 x_3 x_4
+equations:
+@[backward_defeq] private theorem Doro.IsMoufang.upper.eq_1 : ∀ (x : Type) (x_1 : x → x → x) (x_2 : x)
+  (x_3 : Doro.IsMoufang x_1 x_2), Doro.IsMoufang.upper 0 x_3 = {x_2}
+@[backward_defeq] private theorem Doro.IsMoufang.upper.eq_2 : ∀ (x : Type) (x_1 : x → x → x) (x_2 : x)
+  (x_3 : Doro.IsMoufang x_1 x_2) (d : ℕ), Doro.IsMoufang.upper d.succ x_3 = x_3.cq.f ⁻¹' Doro.IsMoufang.upper d ⋯
+def Doro.bound : ℕ → ℕ :=
+fun r => (r * 3) ^ (r * r) * r
+Doro.IsMoufang.upper_of_index {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e)
+  (idx : ∃ k, h.N.index = 3 ^ k) : Doro.Commutant m ⊆ Doro.IsMoufang.upper (Doro.bound h.N.index + 1) h
+'Doro.IsMoufang.upper_of_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Doro.IsMoufang.Exp3Input : {T : Type} → (T → T → T) → Prop :=
+fun {T} m =>
+  ∀ (U : Type) (n : U → U → U) (i : U) (l : Doro.IsMoufang n i) (f : T → U),
+    Function.Surjective f →
+      (∀ (x y : T), f (m x y) = n (f x) (f y)) → (∀ (x : U), Doro.IsMoufang.third n x = i) → ∃ k, Nat.card ↥l.G = 3 ^ k
+def Doro.FiniteMaxQuotient : {T : Type} → (T → T → T) → Prop :=
+fun {T} m =>
+  ∃ V p o q,
+    Doro.IsMoufang p o ∧
+      Finite V ∧
+        Function.Surjective q ∧
+          (∀ (x y : T), q (m x y) = p (q x) (q y)) ∧
+            (∀ (x : V), Doro.IsMoufang.third p x = o) ∧
+              ∀ (U : Type) (n : U → U → U) (i : U),
+                Doro.IsMoufang n i →
+                  ∀ (f : T → U),
+                    Function.Surjective f →
+                      (∀ (x y : T), f (m x y) = n (f x) (f y)) →
+                        (∀ (x : U), Doro.IsMoufang.third n x = i) → ∃ g, f = g ∘ q
+Doro.finite_max_of_fg {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (fg : Doro.FinitelyGenerated m e) :
+  Doro.FiniteMaxQuotient m
+'Doro.finite_max_of_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Doro.Subloop : {T : Type} → (T → T → T) → T → Set T → Prop :=
+fun {T} m e S => e ∈ S ∧ ∀ x ∈ S, ∀ y ∈ S, m x y ∈ S ∧ (∃ z ∈ S, m x z = y) ∧ ∃ z ∈ S, m z x = y
+def Doro.IsMoufang.third : {T : Type} → (T → T → T) → T → T :=
+fun {T} m x => m (m x x) x
+def Doro.IsMoufang.G : {T : Type} → {m : T → T → T} → {e : T} → Doro.IsMoufang m e → Subgroup (Equiv.Perm T) :=
+fun {T} {m} {e} h => Subgroup.closure (Set.range h.L ∪ Set.range h.R)
+def Doro.FinitelyGenerated : {T : Type} → (T → T → T) → T → Prop :=
+fun {T} m e => ∃ s, ∀ (S : Set T), Doro.Subloop m e S → ↑s ⊆ S → ∀ (x : T), x ∈ S
+def Doro.NagyInput : Prop :=
+∀ (T : Type) (m : T → T → T) (e : T),
+  Doro.IsMoufang m e → Doro.FinitelyGenerated m e → (∀ (x : T), Doro.IsMoufang.third m x = e) → Finite T
+Doro.nagy : Doro.NagyInput
+Doro.nagy_finite {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (fg : Doro.FinitelyGenerated m e)
+  (cube : ∀ (x : T), Doro.IsMoufang.third m x = e) : Finite T
+Doro.nagy_lemma_three {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (s : Finset T)
+  (gen : ∀ (P : Set T), Doro.Subloop m e P → ↑s ⊆ P → ∀ (x : T), x ∈ P)
+  (cube : ∀ (x : T), Doro.IsMoufang.third m x = e) :
+  have S := fun x y => m (m (m x x) y) (m x x);
+  Finite T ∧
+    Doro.IsMoufang S e ∧
+      ∃ U n i f F,
+        Doro.IsMoufang n i ∧
+          (∀ (x y : U), n x y = n y x) ∧
+            (∀ (x : U), Doro.IsMoufang.third n x = i) ∧
+              Function.Injective f ∧
+                f e = i ∧
+                  (∀ (x y : T), f (S x y) = n (f x) (f y)) ∧
+                    F.card = s.card + 1 ∧
+                      (∀ (P : Set U), Doro.Subloop n i P → ↑F ⊆ P → ∀ (x : U), x ∈ P) ∧
+                        Finite U ∧ Nat.card U = 3 * Nat.card T
+Doro.nagy_mlt {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (fg : Doro.FinitelyGenerated m e)
+  (cube : ∀ (x : T), Doro.IsMoufang.third m x = e) : ∃ k, Nat.card ↥h.G = 3 ^ k
+Doro.order_three {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (fg : Doro.FinitelyGenerated m e)
+  (cube : ∀ (x : T), Doro.IsMoufang.third m x = e) : ∃ k, Nat.card T = 3 ^ k
+'Doro.CML.finite_mlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.nagy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.nagy_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.nagy_lemma_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.nagy_mlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.order_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Doro.OrderInput : Prop :=
+∀ (T : Type) (m : T → T → T) (e : T),
+  Doro.IsMoufang m e → Finite T → (∀ (x : T), Doro.IsMoufang.third m x = e) → ∃ k, Nat.card T = 3 ^ k
+'Doro.order_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Doro.Positive : {T : Type} → {m : T → T → T} → {e : T} → Doro.IsMoufang m e → Prop :=
+fun {T} {m} {e} h =>
+  (∃ j, Doro.Commutant m ⊆ Doro.IsMoufang.upper j h) ∧
+    (Doro.IsMoufang.loopCenter m = {e} → Doro.Commutant m = {e}) ∧
+      (Doro.Nucleus m = {e} → Doro.Normal m e (Doro.Commutant m))
+Doro.theorem_B_max {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (mx : Doro.FiniteMaxQuotient m) :
+  Doro.Positive h
+Doro.theorem_B_fg {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (fg : Doro.FinitelyGenerated m e) :
+  Doro.Positive h
+Doro.theorem_B_finite {T : Type} {m : T → T → T} {e : T} [Finite T] (h : Doro.IsMoufang m e) : Doro.Positive h
+'Doro.theorem_B_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.theorem_B_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Doro.theorem_B_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Doro.doro_fg {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e) (fg : Doro.FinitelyGenerated m e)
+  (hn : Doro.Nucleus m = {e}) : Doro.Normal m e (Doro.Commutant m)
+'Doro.doro_fg' depends on axioms: [propext, Classical.choice, Quot.sound]
