@@ -26,8 +26,6 @@ example {T : Type} {m : T → T → T} {e : T} (h : Doro.IsMoufang m e)
     Finite T := Doro.nagy_finite h fg exp3
 ```
 
-The separately distributed `NagyFiniteness.lean` is a single-file version for an existing Mathlib v4.19.0 workspace. Check it with `lake env lean NagyFiniteness.lean`. It includes the proof of Lemma 3 and the two order results. Use the modular project for the applications to Doro’s conjecture. The two versions define overlapping names, so use one version in each Lean environment.
-
 ## Palomar verification
 
 [Challenge.lean](Challenge.lean) gives the definitions and 11 statements for one registry entry. It imports only Mathlib. Each `sorry` marks a theorem for Comparator to check. [Solution.lean](Solution.lean) imports the proofs under their original names through `DoroComplete`. The modules must never be imported together. The default `lake build` checks the proof library alone.
@@ -40,8 +38,6 @@ lake env lake comparator
 ```
 
 The first command reports the expected warnings in Challenge. The second uses the pinned toolchain’s executables, including NanoDa. [comparator.json](comparator.json) lists the theorems and allowed axioms. All definitions have bodies in Challenge, so there are no definition holes to configure. Comparator follows the definitions used by the statements.
-
-The [metadata](formalization.yaml) records the mathematical sources, authorship, AI assistance, review status and scope. For a public commit, **Actions → Palomar preflight → Run workflow** runs the [registry’s mechanical verifier](https://github.com/PalomarRegistry/PalomarSubmission) on the selected revision. This manual check creates no registry entry. For [submission](https://submit.palomar-registry.org/), use `syzygy1/DoroLean` and the full SHA of the pushed commit. All three paths use [Palomar’s defaults](https://palomar-registry.org/how-to-submit).
 
 ## Nagy’s theorem
 
